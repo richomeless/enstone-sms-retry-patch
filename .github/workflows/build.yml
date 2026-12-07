@@ -24,6 +24,7 @@ jobs:
       - name: Build patches
         run: |
           cd morphe-patches
+          chmod +x gradlew
           ./gradlew buildAndroid
         env:
           ANDROID_HOME: ${{ env.HOME }}/android-sdk
