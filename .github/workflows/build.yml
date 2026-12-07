@@ -27,8 +27,8 @@ jobs:
           ./gradlew buildAndroid
         env:
           ANDROID_HOME: ${{ env.HOME }}/android-sdk
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GPR_USER: ${{ secrets.GPR_USER }}
+          GPR_KEY: ${{ secrets.GPR_KEY }}
       - name: Upload .mpp artifact
         uses: actions/upload-artifact@v4
         with:
