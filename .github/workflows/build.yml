@@ -11,12 +11,22 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          # Download command-line tools
+          wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O cmdline-tools.zip
+          mkdir -p $HOME/android-sdk/cmdline-tools
+          unzip -q cmdline-tools.zip -d $HOME/android-sdk/cmdline-tools
+          mv $HOME/android-sdk/cmdline-tools/cmdline-tools $HOME/android-sdk/cmdline-tools/latest
+          # Accept licenses
+          yes | $HOME/android-sdk/cmdline-tools/latest/bin/sdkmanager --licenses
+          # Install required components
+          $HOME/android-sdk/cmdline-tools/latest/bin/sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Build patches
         run: |
           cd morphe-patches
           ./gradlew buildAndroid
         env:
+          ANDROID_HOME: ${{ env.HOME }}/android-sdk
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Upload .mpp artifact
