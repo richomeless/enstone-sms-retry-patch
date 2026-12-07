@@ -23,7 +23,6 @@ jobs:
           $HOME/android-sdk/cmdline-tools/latest/bin/sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Build patches
         run: |
-          cd morphe-patches
           chmod +x gradlew
           ./gradlew buildAndroid
         env:
@@ -34,4 +33,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: patches-mpp
-          path: morphe-patches/patches/build/libs/*.mpp
+          path: patches/build/libs/*.mpp
