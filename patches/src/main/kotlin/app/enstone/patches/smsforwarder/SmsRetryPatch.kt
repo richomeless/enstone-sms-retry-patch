@@ -4,8 +4,27 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.ApkFileType
+import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.Compatibility
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+
+val COMPATIBILITY_ENSTONE_SMS_FORWARDER = Compatibility(
+    name = "Auto forward SMS to PC / Phone",
+    packageName = "enstone.smsfw.app",
+    apkFileType = ApkFileType.APK,
+    appIconColor = 0xFF0045,
+    targets = listOf(
+        AppTarget(
+            version = "1.16.63"
+        ),
+        AppTarget(
+            version = null,
+            isExperimental = true
+        )
+    )
+)
 
 object SmsSendFingerprint : Fingerprint(
     definingClass = "Lz/lw1;",
@@ -25,7 +44,7 @@ val smsRetryPatch = patch(
     description = "Retries sending SMS when the first attempt fails.",
     default = true
 ) {
-    compatibleWith("enstone.smsfw.app")
+    compatibleWith(COMPATIBILITY_ENSTONE_SMS_FORWARDER)
 
     execute {
         SmsSendFingerprint.method.addInstructions(
