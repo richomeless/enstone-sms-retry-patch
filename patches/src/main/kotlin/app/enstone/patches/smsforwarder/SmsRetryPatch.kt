@@ -10,6 +10,19 @@ import app.morphe.patcher.patch.Compatibility
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
+
+object SmsSendFingerprint : Fingerprint(
+    definingClass = "Lz/lw1;",
+    name = "c",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Lz/i41;",
+    parameters = listOf("Landroid/telephony/SmsManager;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/Class;", "Ljava/lang/Class;", "Landroid/os/Bundle;"),
+    filters = listOf(
+        // Match the sendMultipartTextMessage call
+        opcode(Opcode.INVOKE_VIRTUAL, /* match after immediately */)
+    )
+)
+
 @Suppress("unused")
 val smsRetryPatch = patch(
     name = "SMS Retry on Failure",
