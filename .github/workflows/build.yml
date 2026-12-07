@@ -24,7 +24,7 @@ jobs:
       - name: Build patches
         run: |
           chmod +x gradlew
-          ./gradlew buildAndroid
+          ./gradlew buildAndroid -Pgpr.user=${{ secrets.GPR_USER }} -Pgpr.key=${{ secrets.GPR_KEY }}
         env:
           ANDROID_HOME: ${{ env.HOME }}/android-sdk
           GPR_USER: ${{ secrets.GPR_USER }}
