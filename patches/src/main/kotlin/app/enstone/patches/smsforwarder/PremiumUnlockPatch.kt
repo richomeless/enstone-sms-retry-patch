@@ -4,7 +4,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.patch
-import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import com.android.tools.smali.dexlib2.Opcode
 
 object Cg1ConstructorFingerprint : Fingerprint(
@@ -15,7 +15,8 @@ object Cg1ConstructorFingerprint : Fingerprint(
     parameters = listOf("Landroid/content/Context;", "Landroid/os/Looper;", "Ljava/lang/String;"),
     filters = listOf(
         // Match the initialization of field q to 3
-        opcode(Opcode.CONST_4, Opcode.IPUT)
+        opcode(Opcode.CONST_4),
+        opcode(Opcode.IPUT, MatchAfterImmediately())
     )
 )
 
@@ -47,7 +48,8 @@ object ProCheckFingerprint : Fingerprint(
     parameters = listOf("I"),
     filters = listOf(
         // Match the pro version check logic
-        opcode(Opcode.CONST_4, Opcode.IF_EQZ)
+        opcode(Opcode.CONST_4),
+        opcode(Opcode.IF_EQZ, MatchAfterImmediately())
     )
 )
 
